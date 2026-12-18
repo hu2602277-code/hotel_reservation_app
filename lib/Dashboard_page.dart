@@ -235,6 +235,15 @@ class _DashboardPageState extends State<DashboardPage> {
                               style: TextStyle(fontSize: 18, color: Colors.white),
                             ),
                             onPressed: () {
+                              // CR-01 simulation: block Next when either date is missing.
+if (checkInDate == null || checkOutDate == null) {
+  ScaffoldMessenger.of(context).showSnackBar(
+    const SnackBar(
+      content: Text('Please select both check-in and check-out dates.'),
+    ),
+  );
+  return;
+                              }
                               ScaffoldMessenger.of(context).showSnackBar(
                                 const SnackBar(
                                     content: Text("Reservation Info Saved!")),
